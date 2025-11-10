@@ -1,0 +1,7 @@
+<div (click)="_getProduct.getCurrentProduct(obj.id)" class="cart">
+  <img class="cart__img" [src]="obj.image_url" alt="" />
+  <div class="cart-info">
+    <p class="cart-info__name">{{ obj.model }}</p>
+    <p class="cart-info__price">${{ obj.price }}</p>
+  </div>
+</div>

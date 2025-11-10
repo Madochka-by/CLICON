@@ -1,0 +1,250 @@
+<div *ngIf="reklama == true" class="reklama">
+  <div class="reklama-item">
+    <p>Black</p>
+    <h3>Friday</h3>
+  </div>
+  <div class="reklama-item">
+    <p>Up to <span>59%</span> <span>OFF</span></p>
+  </div>
+  <div class="reklama-item btn-yellow">
+    <p>SHOP NOW</p>
+    <i class="pi pi-arrow-right"></i>
+  </div>
+  <i (click)="reklama = !reklama" class="pi pi-times close"></i>
+</div>
+
+<header>
+  <div class="top">
+    <p>Welcome to Clicon online eCommerce store.</p>
+    <div class="top-container">
+      <div class="top-container-links">
+        <p>Follow us:</p>
+        <i class="pi pi-twitter"></i>
+        <i class="pi pi-facebook"></i>
+        <i class="pi pi-pinterest"></i>
+        <i class="pi pi-reddit"></i>
+        <i class="pi pi-youtube"></i>
+        <i class="pi pi-instagram"></i>
+      </div>
+      <hr />
+      <div class="top-container-languages">
+        <p-dropdown
+          [style.min-width]="'50px'"
+          [options]="languages"
+          [(ngModel)]="selectedLanguage"
+          optionLabel="language"
+        >
+          <ng-template let-lang pTemplate="item">
+            <span
+              [style.color]="
+                selectedLanguage.code === lang.code ? 'black' : 'grey'
+              "
+              ><img
+                [src]="
+                  lang.code == 'en'
+                    ? '/assets/img/Ellipse 10.png'
+                    : '/assets/img/Ellipse 11.png'
+                "
+                alt=""
+              />{{ lang.language }}</span
+            >
+            <span
+              *ngIf="selectedLanguage.code === lang.code"
+              [style]="'color: orange'"
+              >✔</span
+            >
+          </ng-template>
+        </p-dropdown>
+        <p-dropdown
+          [style.min-width]="'100px'"
+          [options]="price"
+          [(ngModel)]="selectedPrice"
+          optionLabel="code"
+          optionValue="code"
+        >
+          <ng-template let-lang pTemplate="item">
+            <span
+              [style.color]="selectedPrice === lang.code ? 'orange' : 'grey'"
+              >{{ lang.price }}</span
+            >
+            <span *ngIf="selectedPrice === lang.code" [style]="'color: orange'"
+              >✔</span
+            >
+          </ng-template>
+        </p-dropdown>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <div class="bottom-logo">
+      <img src="assets/img/Icon.png" alt="" />
+      <h1>CLICON</h1>
+    </div>
+    <div class="bottom-search">
+      <input type="text" placeholder="Search for anything..." />
+      <i class="pi pi-search"></i>
+    </div>
+    <div class="bottom-user">
+      <div class="bottom-user-item">
+        <span
+          ><i
+            (mouseover)="timer('bag'); popUp.login = false"
+            class="pi pi-shopping-cart"
+          ></i
+        ></span>
+        <div
+          (mouseenter)="clearTimer()"
+          (mouseleave)="popUp.bag = false"
+          [style.display]="popUp.bag == true ? 'flex' : 'none'"
+          class="bottom-user-item-popup bag"
+        >
+          <p class="title">Shopping Cart <span>(02)</span></p>
+          <div class="bag-items">
+            <div class="bag-items-item">
+              <img src="/assets/img/Image1.png" alt="" />
+              <p>Canon EOS 1500D DSLR Camera Body+ 18-55 mm</p>
+              <p>1 x $1,500</p>
+              <i class="pi pi-times"></i>
+            </div>
+            <div class="bag-items-item">
+              <img src="/assets/img/Image1.png" alt="" />
+              <p>Canon EOS 1500D DSLR Camera Body+ 18-55 mm</p>
+              <p>1 x $1,500</p>
+              <i class="pi pi-times"></i>
+            </div>
+          </div>
+          <span class="line"
+            ><p>Sub-Total:</p>
+            <p>$2038.00 USD</p></span
+          >
+          <div class="bag-info">
+            <a href="" class="btn-orange"
+              >Checkout now <i class="pi pi-arrow-right"></i
+            ></a>
+            <a href="" class="btn-orange-trn">View Cart</a>
+          </div>
+        </div>
+      </div>
+      <div class="bottom-user-item"><i class="pi pi-heart"></i></div>
+      <div class="bottom-user-item">
+        <i
+          (mouseover)="timer('login'); popUp.bag = false"
+          class="pi pi-user"
+        ></i>
+        <div
+          (mouseenter)="clearTimer()"
+          (mouseleave)="popUp.login = false"
+          [style.display]="popUp.login == true ? 'flex' : 'none'"
+          class="bottom-user-item-popup login"
+        >
+          <h3>Sign in to your account</h3>
+          <div class="login-input">
+            <p>Email Address</p>
+            <input type="text" />
+          </div>
+          <div class="login-input">
+            <p>Password <a href="#">Forget Password</a></p>
+            <p-password
+              [(ngModel)]="password"
+              [toggleMask]="true"
+              [feedback]="false"
+            />
+          </div>
+          <a href="" class="btn-orange">
+            <p>LOGIN</p>
+            <i class="pi pi-arrow-right"></i
+          ></a>
+          <p id="forget">Don’t have account</p>
+          <a href="" class="btn-orange-trn">CREATE ACCOUNT</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="navigation">
+  <div class="navigation-dropdown">
+    <div class="navigate-dropdown-item">
+      <button
+        (click)="dropDown = !dropDown; resetCategory()"
+        [style.background]="dropDown == true ? '#fa8232' : '#f2f4f5'"
+        [style.color]="dropDown == true ? '#FFFFFF' : '#5f6c72'"
+      >
+        Add Category
+        <i
+          [class]="dropDown == true ? 'pi pi-chevron-up' : 'pi pi-chevron-down'"
+        ></i>
+      </button>
+
+      <div *ngIf="dropDown" class="dropdown">
+        <div class="dropdown-category">
+          <ul>
+            <ng-container *ngFor="let item of filters; let i = index">
+              <li
+                [ngClass]="dropdownActive == i ? 'dropdownActive' : ''"
+                (click)="
+                  dropdownActive = i;
+                  choosenCategory(item, i);
+                  brandActive = undefined;
+                  currentCategory = item
+                "
+              >
+                {{ item }}
+                <i
+                  [style.display]="dropdownActive == i ? 'flex' : 'none'"
+                  class="pi pi-chevron-right"
+                ></i>
+              </li>
+            </ng-container>
+          </ul>
+        </div>
+        <div *ngIf="avaliableBrand" class="dropdown-brands">
+          <ul>
+            <li
+              *ngFor="let brand of avaliableBrand; let i = index"
+              (click)="brandActive = i; filterProduct(brand)"
+              [ngClass]="brandActive == i ? 'choosenBrand' : ''"
+            >
+              {{ brand }}
+            </li>
+          </ul>
+          <div class="dropdown-brands-featured">
+            <h4>FEATURED</h4>
+            <div class="dropdown-brands-featured-products">
+              <ng-container *ngFor="let item of featuredProduct">
+                <app-short-cart [obj]="item"></app-short-cart>
+              </ng-container>
+            </div>
+          </div>
+          <div class="dropdown-brands-discount">
+            <img src="assets/img/dicsount.png" alt="" />
+            <h2>21% Discount</h2>
+            <h4>
+              Escape the noise, It’s time to hear the magic with Xiaomi Earbuds.
+            </h4>
+            <div class="dropdown-brands-discount-price">
+              <p>Starting price:</p>
+              <h4>$99 USD</h4>
+            </div>
+            <button class="btn-orange">
+              Shop now <i class="pi pi-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <ul>
+      <li
+        [style.color]="item.active == true ? '#fa8232' : '#5F6C72'"
+        (click)="resetNavigation(); item.active = !item.active"
+        *ngFor="let item of navigation; let i = index"
+      >
+        <i [class]="item.icons"></i>
+        {{ item.label }}
+      </li>
+    </ul>
+  </div>
+
+  <p><i class="pi pi-phone"></i> +1-202-555-0104</p>
+</div>

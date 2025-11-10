@@ -1,1 +1,223 @@
-/* You can add global styles to this file, and also import other style files */
+* {
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+*,
+*:before,
+*:after {
+  -moz-box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+}
+:focus,
+:active {
+  outline: none;
+}
+a:focus,
+a:active {
+  outline: none;
+}
+nav,
+footer,
+header,
+aside {
+  display: block;
+}
+html,
+body {
+  height: 100%;
+  width: 100%;
+  font-size: 100%;
+  line-height: 1;
+  font-size: 14px;
+  -ms-text-size-adjust: 100%;
+  -moz-text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+
+  font-family: Public Sans;
+}
+input,
+button,
+textarea {
+  font-family: inherit;
+}
+input::-ms-clear {
+  display: none;
+}
+button {
+  cursor: pointer;
+}
+button::-moz-focus-inner {
+  padding: 0;
+  border: 0;
+}
+a,
+a:visited {
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: none;
+}
+ul li {
+  list-style: none;
+}
+img {
+  vertical-align: top;
+}
+a {
+  color: inherit;
+}
+
+a {
+  font-size: 14px;
+}
+
+h1 {
+  font-size: 32px;
+  line-height: 140%;
+  font-weight: 600;
+}
+
+h2 {
+  font-size: 28px;
+  line-height: 132%;
+  font-weight: 600;
+}
+
+h3 {
+  font-size: 24px;
+  line-height: 132%;
+  font-weight: 600;
+}
+
+h4 {
+  font-size: 16px;
+  line-height: 156%;
+  font-weight: bold;
+}
+
+h5 {
+  font-size: 14px;
+  line-height: 148%;
+  font-weight: 600;
+}
+
+p {
+  font-size: 14px;
+  line-height: 124%;
+  font-weight: 400;
+}
+
+.count {
+  font-size: 12px;
+  line-height: 116%;
+  font-weight: 400;
+  color: #77878f;
+}
+
+:root {
+  --primary: #1b6392;
+  --secondary: #2da5f3;
+  --padding-header: 20px 15vw;
+
+  @media (max-width: 1000px) {
+    --padding-header: 20px 5vw;
+  }
+}
+
+.btn {
+  padding: 15px 25px;
+}
+
+.btn-yellow {
+  @extend .btn;
+  background-color: #ebc80c;
+  color: black;
+  border: 3px solid transparent;
+  transition: 0.1s ease-in-out;
+  cursor: pointer;
+
+  p {
+    font-weight: bold;
+  }
+
+  &:hover {
+    border: 3px solid #ebc80c;
+    background-color: white;
+    color: #ebc80c;
+  }
+
+  &:active {
+    border: 3px solid #fbf4ce;
+  }
+}
+
+.btn-blue {
+  @extend .btn;
+  background-color: #2da5f3;
+  color: white;
+  border: 3px solid transparent;
+  transition: 0.1s ease-in-out;
+  cursor: pointer;
+
+  p {
+    font-weight: bold;
+  }
+
+  &:hover {
+    border: 3px solid #2da5f3;
+    background-color: white;
+    color: #2da5f3;
+  }
+
+  &:active {
+    border: 3px solid #d5edfd;
+  }
+}
+
+.btn-orange {
+  @extend .btn;
+  background-color: #fa8232;
+  color: white;
+  border: 3px solid transparent;
+  transition: 0.1s ease-in-out;
+  cursor: pointer;
+
+  p {
+    font-weight: bold;
+  }
+
+  &:hover {
+    border: 3px solid #fa8232;
+    background-color: white;
+    color: #fa8232;
+  }
+
+  &:active {
+    border: 3px solid #ffcead;
+  }
+}
+
+.btn-orange-trn {
+  @extend .btn;
+  background-color: #ffffff;
+  color: #fa8232;
+  border: 3px solid #ffcead;
+  transition: 0.1s ease-in-out;
+  cursor: pointer;
+
+  p {
+    font-weight: bold;
+  }
+
+  &:hover {
+    border: 3px solid #fa8232;
+    background-color: white;
+    color: #fa8232;
+  }
+
+  &:active {
+    border: 3px solid #ffcead;
+  }
+}
