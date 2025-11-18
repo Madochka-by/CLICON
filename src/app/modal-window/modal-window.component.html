@@ -1,1 +1,143 @@
-<div class="modal" [class.open]="isOpen"></div>
+<div class="overlay" (click)="closeModal()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <div class="modal-pictures">
+      <img class="modal-pictures__main" [src]="currentPicture" alt="" />
+
+      <p-carousel
+        [value]="imageList"
+        [numVisible]="6"
+        [numScroll]="1"
+        [circular]="true"
+      >
+        <ng-template let-img pTemplate="item">
+          <img
+            [style.border]="
+              selectedIndex === img ? '2px solid orange' : '2px solid #e4e7e9'
+            "
+            (click)="selectImage(img); currentPicture = img"
+            [src]="img"
+            alt=""
+          />
+        </ng-template>
+      </p-carousel>
+    </div>
+    <div class="modal-info">
+      <div class="modal-info-rating">
+        <span
+          ><i class="pi pi-star-fill"></i><i class="pi pi-star-fill"></i
+          ><i class="pi pi-star-fill"></i><i class="pi pi-star-fill"></i
+          ><i class="pi pi-star-fill"></i
+        ></span>
+        <p>4.7 Star Rating</p>
+        <p>(21,671 User feedback)</p>
+      </div>
+      <h3>
+        {{ obj?.model }}
+      </h3>
+      <div class="modal-info-inf">
+        <p><span>Sku:</span> {{ obj?.sku }}</p>
+        <p [style.color]="obj?.in_stock == 1 ? '#2DB224' : 'red'">
+          <span>Availability:</span
+          >{{ obj?.in_stock == 1 ? " In Stock" : " Out Stock" }}
+        </p>
+        <p><span>Brand:</span> {{ obj?.brand }}</p>
+        <p><span>Category:</span> {{ obj?.category_name }}</p>
+      </div>
+      <div class="modal-info-price">
+        <h3>{{ "$" + obj?.price }}</h3>
+      </div>
+      <div class="modal-info-complect">
+        <div class="modal-info-complect-container">
+          <p>Color</p>
+          <div class="modal-info-complect-container-color">
+            <ng-container *ngFor="let color of obj?.colors; let i = index">
+              <div
+                [style.border]="
+                  currentColorIndex == i
+                    ? '2px solid #fa8232'
+                    : '2px solid transparent'
+                "
+                class="color"
+              >
+                <span
+                  (click)="currentColorIndex = i; currentColor = color"
+                  [style.background]="color"
+                ></span>
+              </div>
+            </ng-container>
+          </div>
+        </div>
+        <div class="modal-info-complect-container">
+          <p>Size</p>
+          <p-dropdown
+            [options]="sizes"
+            [(ngModel)]="selectedSize"
+            optionLabel="name"
+            placeholder="Select a City"
+          />
+        </div>
+        <div class="modal-info-complect-container">
+          <p>Memory</p>
+          <p-dropdown
+            [options]="memories"
+            [(ngModel)]="selectedMemory"
+            optionLabel="name"
+            placeholder="Select a City"
+          />
+        </div>
+        <div class="modal-info-complect-container">
+          <p>Storage</p>
+          <p-dropdown
+            [options]="storagies"
+            [(ngModel)]="selectedStorage"
+            optionLabel="name"
+            placeholder="Select a City"
+          />
+        </div>
+      </div>
+      <div class="modal-info-buttons">
+        <div class="modal-info-buttons-quantity">
+          <button (click)="minusCounter()"><i class="pi pi-minus"></i></button>
+          <p>
+            {{
+              amountProduct() < 9 && amountProduct() >= 1
+                ? "0" + amountProduct()
+                : amountProduct()
+            }}
+          </p>
+          <button (click)="plusCounter()"><i class="pi pi-plus"></i></button>
+        </div>
+        <button
+          (click)="_localStroage.addToBag(obj!, amountProduct())"
+          class="btn-orange"
+        >
+          ADD TO CARD <i class="pi pi-shopping-cart"></i>
+        </button>
+        <button class="btn-orange">BUY NOW</button>
+      </div>
+      <div class="modal-info-another">
+        <div class="modal-info-another-span">
+          <span
+            ><i class="pi pi-heart"></i>
+            <p>Add to Wishlist</p></span
+          >
+          <span
+            ><i class="pi pi-sync"></i>
+            <p>Add to Compare</p></span
+          >
+        </div>
+        <p class="modal-info-another-span__net">
+          Share product:
+          <i class="pi pi-clone"></i>
+          <i class="pi pi-facebook"></i>
+          <i class="pi pi-twitter"></i>
+          <i class="pi pi-pinterest"></i>
+        </p>
+      </div>
+      <div class="modal-info-guarantee">
+        <p>100% Guarantee Safe Checkout</p>
+        <img src="assets/img/Payment Method.png" alt="" />
+      </div>
+    </div>
+  </div>
+</div>

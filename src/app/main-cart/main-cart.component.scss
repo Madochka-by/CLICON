@@ -1,0 +1,70 @@
+.product {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid #e4e7e9;
+
+  cursor: pointer;
+
+  &:hover {
+    .overlay {
+      display: flex;
+    }
+  }
+
+  &-overlay {
+    position: relative;
+
+    img {
+      align-self: center;
+      width: 100%;
+    }
+
+    .overlay {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background-color: #00000030;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+
+      i {
+        font-size: 18px;
+        padding: 10px;
+        background-color: white;
+        border-radius: 50%;
+
+        &:active {
+          opacity: 0.9;
+        }
+
+        &:hover {
+          color: white;
+          background-color: #fa8232;
+        }
+      }
+    }
+  }
+
+  p {
+    margin-left: 10px;
+
+    i {
+      color: #fa8232;
+
+      &:not(:first-child) {
+        margin-left: 2px;
+      }
+    }
+
+    span {
+      opacity: 0.5;
+    }
+
+    &:nth-child(4) {
+      color: var(--secondary);
+    }
+  }
+}

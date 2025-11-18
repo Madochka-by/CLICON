@@ -7,6 +7,7 @@ import { HeaderComponent } from './header/header.component';
 import { GetDbServiceService } from './get-data-db/get-db-service.service';
 import { HttpClientModule } from '@angular/common/http';
 import { ModalWindowComponent } from './modal-window/modal-window.component';
+import { HomePageModule } from './home-page/home-page.module';
 
 @NgModule({
   declarations: [AppComponent],
@@ -17,6 +18,7 @@ import { ModalWindowComponent } from './modal-window/modal-window.component';
     HeaderComponent,
     HttpClientModule,
     ModalWindowComponent,
+    HomePageModule,
   ],
   providers: [GetDbServiceService],
   bootstrap: [AppComponent],

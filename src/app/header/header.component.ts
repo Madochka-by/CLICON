@@ -4,6 +4,8 @@ import {
   Component,
   OnDestroy,
   OnInit,
+  signal,
+  WritableSignal,
 } from '@angular/core';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { DropdownModule } from 'primeng/dropdown';
@@ -17,6 +19,11 @@ import {
 import { forkJoin, Subject, Subscription, takeUntil } from 'rxjs';
 import { ShortCartComponent } from '../short-cart/short-cart.component';
 import { GetServiceService } from '../get-product/get-service.service';
+import { ModalWindowComponent } from '../modal-window/modal-window.component';
+import {
+  bagItems,
+  LocalStorageService,
+} from '../local-storage/local-storage.service';
 
 @Component({
   selector: 'app-header',
@@ -27,6 +34,7 @@ import { GetServiceService } from '../get-product/get-service.service';
     FormsModule,
     PasswordModule,
     ShortCartComponent,
+    ModalWindowComponent,
   ],
   providers: [GetServiceService],
   templateUrl: './header.component.html',
@@ -37,9 +45,11 @@ export class HeaderComponent implements OnInit, OnDestroy {
   constructor(
     private cdr: ChangeDetectorRef,
     public _getDB: GetDbServiceService,
-    private _getProd: GetServiceService
+    public _getProd: GetServiceService,
+    public _localStorage: LocalStorageService
   ) {}
 
+  public modalOpen: boolean = false;
   public reklama: boolean = true;
   public dropDown: boolean = false;
   public categoryPopUp: boolean = false;
@@ -72,10 +82,12 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   public dropdownActive?: number;
   public brandActive?: number;
+  public subTotalPriceBag: number = 0;
 
   public allFilters!: filters[];
   public allProuct!: product[];
   public featuredProduct!: product[];
+  public localStorageData!: bagItems[];
 
   public timeOut!: ReturnType<typeof setTimeout>;
   public $subscribe = new Subject<void>();
@@ -145,6 +157,23 @@ export class HeaderComponent implements OnInit, OnDestroy {
     );
 
     return this.featuredProduct.slice(0, 3);
+  }
+
+  public getLocalStorage(): void {
+    this._localStorage.$bagItems
+      .pipe(takeUntil(this.$subscribe))
+      .subscribe((res: bagItems[]) => {
+        this.localStorageData = res;
+      });
+
+    this.sumTotalPrice();
+  }
+
+  public sumTotalPrice(): void {
+    this.subTotalPriceBag = 0;
+    this.localStorageData.forEach((item: bagItems) => {
+      this.subTotalPriceBag += item.currentPrice;
+    });
   }
 
   public ngOnDestroy(): void {

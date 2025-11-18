@@ -1,0 +1,340 @@
+.header {
+  width: 100%;
+  padding: var(--padding);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  &-item {
+    &:nth-child(1) {
+      display: grid;
+      grid-template-columns: 60% auto;
+      grid-template-rows: repeat(2, 1fr);
+      gap: 20px;
+      width: 100%;
+      min-height: 450px;
+    }
+    &:nth-child(2) {
+      display: flex;
+      border: 1px solid #ffffff;
+      width: 100%;
+      justify-content: space-between;
+      border: 1px solid #e4e7e9;
+      padding: 20px;
+      border-radius: 5px;
+      gap: 20px;
+    }
+
+    hr {
+      width: 1px;
+      background: #e4e7e9;
+    }
+
+    &-it {
+      display: grid;
+      grid-template-columns: auto auto;
+      grid-template-rows: repeat(2, 1fr);
+      gap: 5px;
+      font-weight: 300;
+
+      i {
+        align-self: center;
+        grid-row: span 2 / span 2;
+        font-size: 40px;
+        padding-right: 10px;
+      }
+
+      p {
+        &:nth-child(2) {
+          grid-column-start: 2;
+        }
+      }
+    }
+
+    &-block {
+      background-color: #f2f4f5;
+      display: flex;
+
+      &:nth-child(1) {
+        grid-row: span 2 / span 2;
+        width: 100%;
+      }
+      &:nth-child(2) {
+        background-color: #191c1f;
+        display: grid;
+        grid-template-columns: repeat(2, 50%);
+        padding: 30px;
+        position: relative;
+        color: white;
+
+        p {
+          color: #ebc80c;
+        }
+
+        h3 {
+          padding: 15px 0;
+        }
+
+        &::after {
+          content: "29% OFF";
+          position: absolute;
+          top: 20px;
+          right: 20px;
+          color: black;
+          padding: 10px;
+          background-color: #efd33d;
+          font-weight: 600;
+        }
+
+        img {
+          width: 50%;
+          bottom: 0;
+          right: 0;
+          position: absolute;
+        }
+      }
+      &:nth-child(3) {
+        width: 100%;
+        grid-column-start: 2;
+        padding: 30px;
+
+        display: grid;
+        grid-template-columns: repeat(2, 50%);
+      }
+
+      &-info {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+
+        ::ng-deep {
+          .carousel-prev-icon.p-icon {
+            display: none;
+          }
+        }
+
+        &:nth-child(1) {
+          width: 100%;
+        }
+        &:nth-child(2) {
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          align-items: flex-start;
+
+          p {
+            color: var(--secondary);
+            font-size: 18px;
+            font-weight: 600;
+          }
+        }
+      }
+
+      &-img {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+
+        img {
+          width: 90%;
+        }
+      }
+    }
+  }
+}
+
+.corusel {
+  display: grid;
+  grid-template-columns: repeat(2, 50%);
+  gap: 20px;
+  align-items: center;
+  padding: 30px;
+
+  &-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+
+    p {
+      color: var(--secondary);
+      font-weight: 600;
+
+      &::before {
+        content: "—";
+      }
+    }
+
+    h1 {
+      font-size: 42px;
+      font-weight: 600;
+    }
+
+    h4 {
+      color: #475156;
+      font-weight: 400;
+    }
+
+    button {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+  }
+
+  &-img {
+    position: relative;
+
+    span {
+      position: absolute;
+      top: 0;
+      right: 10px;
+      min-width: 100px;
+      min-height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background-color: var(--secondary);
+      border: 4px solid white;
+      color: white;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    img {
+      width: 100%;
+    }
+  }
+}
+
+.deals {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: var(--padding);
+
+  &-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    &-left {
+      align-items: center;
+      display: flex;
+      gap: 20px;
+
+      h4 {
+        font-weight: 400 !important;
+        background-color: #f3de6d;
+        padding: 5px 15px;
+      }
+    }
+
+    &-right {
+      a {
+        color: var(--secondary);
+        display: flex;
+        gap: 5px;
+        align-self: center;
+
+        &:hover {
+          opacity: 0.7;
+        }
+
+        &:active {
+          opacity: 0.9;
+        }
+      }
+    }
+  }
+
+  &-bottom {
+    display: grid;
+    grid-template-columns: 30% 1fr;
+
+    &-huge {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 10px;
+      border: 1px solid #e4e7e9;
+      img {
+        width: 100%;
+      }
+
+      &-info {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+
+        p {
+          display: flex;
+          text-align: center;
+
+          span {
+            opacity: 0.5;
+            margin-left: 5px;
+          }
+
+          i {
+            color: #fa8232;
+
+            &:not(:first-child) {
+              margin-left: 2px;
+            }
+          }
+        }
+
+        h4 {
+          font-weight: 400 !important;
+
+          &:nth-child(3) {
+            color: var(--secondary);
+          }
+          &:nth-child(4) {
+            color: #5f6c72;
+          }
+        }
+
+        &-buttons {
+          display: grid;
+          grid-template-columns: 1fr 60% 1fr;
+          gap: 20px;
+          padding: 10px 0;
+          justify-content: center;
+
+          button {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            &:nth-child(1),
+            &:nth-child(3) {
+              background-color: #ffe7d6;
+              transition: 0.1s ease-in;
+
+              i {
+                font-size: 20px;
+              }
+
+              &:hover {
+                background-color: #fbc7a3;
+                color: white;
+              }
+
+              &:active {
+                opacity: 0.8;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    &-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+}

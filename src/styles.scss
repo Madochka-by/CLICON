@@ -120,6 +120,7 @@ p {
   --primary: #1b6392;
   --secondary: #2da5f3;
   --padding-header: 20px 15vw;
+  --padding: 50px 15vw;
 
   @media (max-width: 1000px) {
     --padding-header: 20px 5vw;
@@ -128,8 +129,10 @@ p {
 
 .btn {
   padding: 15px 25px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
 }
-
 .btn-yellow {
   @extend .btn;
   background-color: #ebc80c;
@@ -220,4 +223,12 @@ p {
   &:active {
     border: 3px solid #ffcead;
   }
+}
+
+body.no-scroll {
+  overflow: hidden;
+}
+
+body.scroll {
+  overflow: auto;
 }

@@ -89,7 +89,7 @@
       <div class="bottom-user-item">
         <span
           ><i
-            (mouseover)="timer('bag'); popUp.login = false"
+            (mouseover)="timer('bag'); popUp.login = false; getLocalStorage()"
             class="pi pi-shopping-cart"
           ></i
         ></span>
@@ -101,22 +101,22 @@
         >
           <p class="title">Shopping Cart <span>(02)</span></p>
           <div class="bag-items">
-            <div class="bag-items-item">
-              <img src="/assets/img/Image1.png" alt="" />
-              <p>Canon EOS 1500D DSLR Camera Body+ 18-55 mm</p>
-              <p>1 x $1,500</p>
-              <i class="pi pi-times"></i>
-            </div>
-            <div class="bag-items-item">
-              <img src="/assets/img/Image1.png" alt="" />
-              <p>Canon EOS 1500D DSLR Camera Body+ 18-55 mm</p>
-              <p>1 x $1,500</p>
-              <i class="pi pi-times"></i>
-            </div>
+            <!-- <p *ngIf="localStorageData">Корзина пуста</p> -->
+            <ng-container *ngFor="let item of localStorageData; let i = index">
+              <div class="bag-items-item">
+                <img [src]="item.img" alt="" />
+                <p>{{ item.name }}</p>
+                <p>{{ item.amount }} x {{ "$" + item.currentPrice }}</p>
+                <i
+                  (click)="_localStorage.deleteBag(i); sumTotalPrice()"
+                  class="pi pi-times"
+                ></i>
+              </div>
+            </ng-container>
           </div>
           <span class="line"
             ><p>Sub-Total:</p>
-            <p>$2038.00 USD</p></span
+            <p>{{ "$" + subTotalPriceBag + " USD" }}</p></span
           >
           <div class="bag-info">
             <a href="" class="btn-orange"
@@ -213,7 +213,10 @@
             <h4>FEATURED</h4>
             <div class="dropdown-brands-featured-products">
               <ng-container *ngFor="let item of featuredProduct">
-                <app-short-cart [obj]="item"></app-short-cart>
+                <app-short-cart
+                  [obj]="item"
+                  (click)="modalOpen = true"
+                ></app-short-cart>
               </ng-container>
             </div>
           </div>
@@ -248,3 +251,9 @@
 
   <p><i class="pi pi-phone"></i> +1-202-555-0104</p>
 </div>
+
+<app-modal-window
+  *ngIf="modalOpen"
+  (isOpen)="modalOpen = false"
+  [obj]="_getProd.getCurProd"
+></app-modal-window>

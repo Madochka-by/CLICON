@@ -1,1 +1,20 @@
-<p>main-cart works!</p>
+<div class="product">
+  <div class="product-overlay">
+    <img [src]="obj.image_url" alt="" />
+    <div class="overlay">
+      <i class="pi pi-heart"></i>
+      <i class="pi pi-shopping-cart"></i>
+      <i class="pi pi-eye"></i>
+    </div>
+  </div>
+  <p>
+    <i class="pi pi-star-fill"></i>
+    <i class="pi pi-star-fill"></i>
+    <i class="pi pi-star-fill"></i>
+    <i class="pi pi-star-fill"></i>
+    <i class="pi pi-star-fill"></i>
+    <span> (785)</span>
+  </p>
+  <p>{{ obj.model }}</p>
+  <p>{{ "$" + obj.price }}</p>
+</div>

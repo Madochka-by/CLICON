@@ -1,0 +1,126 @@
+<div class="header">
+  <div class="header-item">
+    <div class="header-item-block">
+      <div class="header-item-block-info">
+        <p-carousel
+          [value]="headerProducts"
+          [numVisible]="1"
+          [numScroll]="1"
+          [circular]="true"
+          autoplayInterval="3000"
+        >
+          <ng-template let-product pTemplate="item">
+            <div class="corusel">
+              <div class="corusel-info">
+                <p>THE BEST PLACE TO PLAY</p>
+                <h1>{{ product.model }}</h1>
+                <h4>
+                  Save up to 50% on select Xbox games. Get 3 months of PC Game
+                  Pass for $2 USD.
+                </h4>
+                <button class="btn-orange">
+                  SHOP NOW <i class="pi pi-arrow-right"></i>
+                </button>
+              </div>
+              <div class="corusel-img">
+                <img src="assets/img/xbox.png" alt="" />
+                <span>{{ "$" + product.price }}</span>
+              </div>
+            </div>
+          </ng-template>
+        </p-carousel>
+      </div>
+    </div>
+    <div class="header-item-block">
+      <div *ngIf="headerProducts" class="header-item-block-info">
+        <p>Summer Sales</p>
+        <h3>New Google Pixel 6 Pro</h3>
+        <button class="btn-orange">
+          SHOP NOW <i class="pi pi-arrow-right"></i>
+        </button>
+      </div>
+      <img *ngIf="headerProducts" src="assets/img/telephones.png" alt="" />
+    </div>
+    <div class="header-item-block">
+      <div *ngIf="headerProducts" class="header-item-block-img">
+        <img src="assets/img/headphones.png" alt="" />
+      </div>
+      <div *ngIf="headerProducts" class="header-item-block-info">
+        <h3>Xiaomi FlipBuds Pro</h3>
+        <p>$299 USD</p>
+        <button class="btn-orange">
+          SHOP NOW <i class="pi pi-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="header-item">
+    <div class="header-item-it">
+      <i class="pi pi-box"></i>
+      <p>Fasted Delivery</p>
+      <p style="color: #5f6c72">Delivery in 24/H</p>
+    </div>
+    <hr />
+    <div class="header-item-it">
+      <i class="pi pi-trophy"></i>
+      <p>Fasted Delivery</p>
+      <p style="color: #5f6c72">Delivery in 24/H</p>
+    </div>
+    <hr />
+    <div class="header-item-it">
+      <i class="pi pi-credit-card"></i>
+      <p>Fasted Delivery</p>
+      <p style="color: #5f6c72">Delivery in 24/H</p>
+    </div>
+    <hr />
+    <div class="header-item-it">
+      <i class="pi pi-headphones"></i>
+      <p>Fasted Delivery</p>
+      <p style="color: #5f6c72">Delivery in 24/H</p>
+    </div>
+  </div>
+</div>
+
+<div class="deals">
+  <div class="deals-top">
+    <div class="deals-top-left">
+      <h3>Best Deals</h3>
+      <p>Deals ends in</p>
+      <h4>{{ bestDealsInterval | countDown }}</h4>
+    </div>
+    <div class="deals-top-right">
+      <a href="">Browse All Product <i class="pi pi-arrow-right"></i></a>
+    </div>
+  </div>
+  <div *ngIf="headerProducts && bestDealProduct" class="deals-bottom">
+    <div class="deals-bottom-huge">
+      <img [src]="bestDealProduct.image_url" alt="" />
+      <div class="deals-bottom-huge-info">
+        <p>
+          <i class="pi pi-star-fill"></i><i class="pi pi-star-fill"></i
+          ><i class="pi pi-star-fill"></i><i class="pi pi-star-fill"></i
+          ><i class="pi pi-star-fill"></i>
+          <span>(54,512)</span>
+        </p>
+        <h4>{{ bestDealProduct.model }}</h4>
+        <h4>{{ bestDealProduct.price }}</h4>
+        <h4>{{ bestDealProduct.description }}</h4>
+        <div class="deals-bottom-huge-info-buttons">
+          <button><i class="pi pi-heart"></i></button>
+          <button class="btn-orange">
+            <i class="pi pi-shopping-cart"></i>
+            ADD TO CART
+          </button>
+          <button>
+            <i class="pi pi-eye"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="deals-bottom-grid">
+      <ng-container *ngFor="let item of bestDealProducts">
+        <app-main-cart [obj]="item"></app-main-cart>
+      </ng-container>
+    </div>
+  </div>
+</div>

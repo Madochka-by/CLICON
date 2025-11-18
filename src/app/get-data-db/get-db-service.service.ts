@@ -22,6 +22,10 @@ export interface product {
   price: number;
   quantity: number;
   sku: string;
+  colors: string[];
+  size: string[];
+  storage: string[];
+  memory: string[];
 }
 
 @Injectable({

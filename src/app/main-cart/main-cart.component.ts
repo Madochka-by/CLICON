@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { product } from '../get-data-db/get-db-service.service';
 
 @Component({
   selector: 'app-main-cart',
@@ -8,4 +9,6 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   styleUrl: './main-cart.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class MainCartComponent {}
+export class MainCartComponent {
+  @Input() obj!: product;
+}
