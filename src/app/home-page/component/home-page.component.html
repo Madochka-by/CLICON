@@ -63,20 +63,20 @@
     <hr />
     <div class="header-item-it">
       <i class="pi pi-trophy"></i>
-      <p>Fasted Delivery</p>
-      <p style="color: #5f6c72">Delivery in 24/H</p>
+      <p>24 Hours Return</p>
+      <p style="color: #5f6c72">100% money-back guarantee</p>
     </div>
     <hr />
     <div class="header-item-it">
       <i class="pi pi-credit-card"></i>
-      <p>Fasted Delivery</p>
-      <p style="color: #5f6c72">Delivery in 24/H</p>
+      <p>Secure Payment</p>
+      <p style="color: #5f6c72">Your money is safe</p>
     </div>
     <hr />
     <div class="header-item-it">
       <i class="pi pi-headphones"></i>
-      <p>Fasted Delivery</p>
-      <p style="color: #5f6c72">Delivery in 24/H</p>
+      <p>Support 24/7</p>
+      <p style="color: #5f6c72">Live contact/message</p>
     </div>
   </div>
 </div>
@@ -103,7 +103,7 @@
           <span>(54,512)</span>
         </p>
         <h4>{{ bestDealProduct.model }}</h4>
-        <h4>{{ bestDealProduct.price }}</h4>
+        <h4>{{ "$" + bestDealProduct.price }}</h4>
         <h4>{{ bestDealProduct.description }}</h4>
         <div class="deals-bottom-huge-info-buttons">
           <button><i class="pi pi-heart"></i></button>
@@ -123,4 +123,30 @@
       </ng-container>
     </div>
   </div>
+</div>
+
+<div class="category">
+  <h1>Shop with Categorys</h1>
+  <p-carousel
+    #carousel
+    [value]="categoryProduct"
+    [numVisible]="6"
+    [numScroll]="3"
+    [circular]="true"
+  >
+    <ng-template pTemplate="previousicon">
+      <i [style.color]="'white'" class="pi pi-arrow-left"></i>
+    </ng-template>
+
+    <ng-template pTemplate="nexticon">
+      <i [style.color]="'white'" class="pi pi-arrow-right"></i>
+    </ng-template>
+
+    <ng-template let-card pTemplate="item">
+      <div class="category-item">
+        <img [src]="card.image_url" alt="" />
+        <p>{{ card.category_name }}</p>
+      </div>
+    </ng-template>
+  </p-carousel>
 </div>

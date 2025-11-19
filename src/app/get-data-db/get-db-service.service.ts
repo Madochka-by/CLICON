@@ -9,6 +9,7 @@ export interface filters {
   popular_tags: string;
   price_max: number;
   price_min: number;
+  image: string;
 }
 
 export interface product {

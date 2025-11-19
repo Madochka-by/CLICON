@@ -6,10 +6,11 @@ import {
   OnInit,
 } from '@angular/core';
 import {
+  filters,
   GetDbServiceService,
   product,
 } from '../../get-data-db/get-db-service.service';
-import { interval, Subject, takeUntil } from 'rxjs';
+import { forkJoin, interval, Subject, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'app-home-page',
@@ -27,25 +28,30 @@ export class HomePageComponent implements OnInit, OnDestroy {
   public allProduct!: product[];
   public bestDealProduct!: product;
   public bestDealProducts!: product[];
+  public categoryProduct!: filters[];
 
   public $destory = new Subject<void>();
 
   public bestDealsInterval!: number;
 
   public ngOnInit(): void {
-    this._getDB
-      .getProducts()
+    forkJoin({
+      filters: this._getDB.getFilters(),
+      products: this._getDB.getProducts(),
+    })
       .pipe(takeUntil(this.$destory))
-      .subscribe((res: product[]) => {
-        this.allProduct = res;
-        this.headerProducts = res.slice(0, 3);
+      .subscribe({
+        next: (res) => {
+          this.allProduct = res.products;
+          this.headerProducts = res.products.slice(0, 3);
 
-        this.bestDealProduct = res[19];
-        this.bestDealProducts = res.slice(10, 18);
+          this.bestDealProduct = res.products[19];
+          this.bestDealProducts = res.products.slice(10, 18);
 
-        console.log(this.bestDealProducts);
+          this.categoryProduct = res.filters;
 
-        this.cdr.markForCheck();
+          this.cdr.markForCheck();
+        },
       });
 
     // localStorage.setItem("timer", String( Date.now() + 6000000 * 1000)) Установка таймера на 70 дней
