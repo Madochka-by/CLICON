@@ -133,6 +133,7 @@
     [numVisible]="6"
     [numScroll]="3"
     [circular]="true"
+    [responsiveOptions]="responsiveOptions"
   >
     <ng-template pTemplate="previousicon">
       <i [style.color]="'white'" class="pi pi-arrow-left"></i>
@@ -149,4 +150,62 @@
       </div>
     </ng-template>
   </p-carousel>
+</div>
+
+<div class="feautered">
+  <div class="feautered-discount">
+    <div class="feautered-discount-item">
+      <p>COMPUTER & ACCESSORIES</p>
+      <h1>32% Discount</h1>
+      <h4>For all ellectronics products</h4>
+      <span>
+        <p>Offers ends in:</p>
+        <p>ENDS OF CHRISTMAS</p>
+      </span>
+      <a href="" class="btn-orange"
+        >SHOP NOW <i class="pi pi-arrow-right"></i
+      ></a>
+    </div>
+    <div class="feautered-discount-image">
+      <img src="assets/img/discount2.png" alt="" />
+    </div>
+  </div>
+  <div class="feautered-container">
+    <div class="feautered-container-top">
+      <h3>Featured Products</h3>
+      <div class="feautered-container-top-lists">
+        <ul>
+          <li
+            (click)="selectCategoryForFeautered('All Product', 3)"
+            [style]="
+              feauteredProductActive == 3
+                ? 'border-bottom: 2px solid orange; color:black; font-weight: 600'
+                : 'border-bottom: 2px solid transparent'
+            "
+          >
+            All Product
+          </li>
+          <li
+            [style]="
+              feauteredProductActive == i
+                ? 'border-bottom: 2px solid orange; color:black; font-weight: 600'
+                : 'border-bottom: 2px solid transparent'
+            "
+            (click)="selectCategoryForFeautered(item.category_name, i)"
+            *ngFor="let item of feauteredCategoryProduct; let i = index"
+          >
+            {{ item.category_name }}
+          </li>
+          <li>
+            <a href="">Browse All Product <i class="pi pi-arrow-right"></i></a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="feautered-container-products">
+      <ng-container *ngFor="let item of feauteredProduct">
+        <app-main-cart [obj]="item"></app-main-cart>
+      </ng-container>
+    </div>
+  </div>
 </div>

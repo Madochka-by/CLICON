@@ -24,15 +24,26 @@ export class HomePageComponent implements OnInit, OnDestroy {
     private cdr: ChangeDetectorRef
   ) {}
 
+  public selectedCategoryFeatured?: string;
+
   public headerProducts!: product[];
   public allProduct!: product[];
   public bestDealProduct!: product;
   public bestDealProducts!: product[];
   public categoryProduct!: filters[];
+  public feauteredCategoryProduct!: filters[];
+  public feauteredProduct!: product[];
 
   public $destory = new Subject<void>();
 
   public bestDealsInterval!: number;
+  public feauteredProductActive!: number;
+
+  public responsiveOptions!: {
+    breakpoint: string;
+    numVisible: number;
+    numScroll: number;
+  }[];
 
   public ngOnInit(): void {
     forkJoin({
@@ -50,6 +61,12 @@ export class HomePageComponent implements OnInit, OnDestroy {
 
           this.categoryProduct = res.filters;
 
+          this.feauteredCategoryProduct = res.filters.slice(0, 2);
+          this.selectedCategoryFeatured =
+            this.feauteredCategoryProduct[0].category_name;
+          this.feauteredProduct = res.products.slice(0, 8);
+          this.feauteredProductActive = 3;
+
           this.cdr.markForCheck();
         },
       });
@@ -66,6 +83,38 @@ export class HomePageComponent implements OnInit, OnDestroy {
         this.bestDealsInterval--;
         this.cdr.markForCheck();
       });
+
+    this.responsiveOptions = [
+      {
+        breakpoint: '1500px',
+        numVisible: 6,
+        numScroll: 3,
+      },
+      {
+        breakpoint: '1240',
+        numVisible: 4,
+        numScroll: 2,
+      },
+      {
+        breakpoint: '767px',
+        numVisible: 1,
+        numScroll: 1,
+      },
+    ];
+  }
+
+  public selectCategoryForFeautered(category: string, active: number): void {
+    this.feauteredProductActive = active;
+
+    if (category != 'All Product') {
+      this.feauteredProduct = this.allProduct
+        .filter((elem: product) => {
+          return elem.category_name == category ? elem : '';
+        })
+        .slice(0, 8);
+    } else {
+      this.feauteredProduct = this.allProduct.slice(0, 8);
+    }
   }
 
   public ngOnDestroy(): void {
